@@ -1,0 +1,13 @@
+{
+  "name": "simpliaxis-email-template-live-sales",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared Netlify sales-person list for SimpliAxis email template",
+  "dependencies": {
+    "@netlify/blobs": "11.1.9"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

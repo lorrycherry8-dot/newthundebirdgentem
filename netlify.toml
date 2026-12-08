@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# No Netlify environment variables are required for the two passwords.
+# Password verification runs only in Netlify Functions.
