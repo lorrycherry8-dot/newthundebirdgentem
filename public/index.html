@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Template Generator - Admin IP Logs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            background: #eef2f7;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #0078d4;
+            color: #fff;
+            padding: 18px 25px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .header-badge {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ffc107;
+            color: #333;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .live-badge {
+            display: inline-block;
+            margin-left: 8px;
+            background: #28a745;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            vertical-align: middle;
+            animation: pulseLive 2s infinite;
+        }
+
+        @keyframes pulseLive {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .header-buttons {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .admin-btn,
+        .sales-manager-btn,
+        .courses-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .admin-btn:hover,
+        .sales-manager-btn:hover,
+        .courses-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        .main {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+        }
+
+        .left-panel {
+            width: 420px;
+            background: #f8fbff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #dbe7f3;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #dbe7f3;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #1d3557;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border: 1px solid #cfd9e3;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .course-input-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .course-input-wrapper input {
+            width: 100%;
+            padding: 12px 35px 12px 14px;
+            margin-bottom: 0;
+        }
+
+        .clear-course-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .clear-course-btn:hover {
+            background: #c82333;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #0078d4;
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15);
+        }
+
+        .course-dropdown {
+            width: 100%;
+            max-height: 260px;
+            overflow-y: auto;
+            border: 1px solid #cfd9e3;
+            border-radius: 8px;
+            background: #fff;
+            display: none;
+            margin-top: 5px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .course-item {
+            padding: 12px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+        }
+
+        .course-item:hover {
+            background: #eaf4ff;
+        }
+
+
+        /* Short-name-first course list with no category headings */
+        .course-short {
+            display: block;
+            font-weight: 700;
+            color: #1d3557;
+            letter-spacing: 0.1px;
+        }
+        .course-full {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 3px;
+            line-height: 1.35;
+        }
+        .course-item.selected .course-short,
+        .course-item.selected .course-full { color: #ffffff; }
+        .course-item:hover:not(.selected) .course-short { color: #0078d4; }
+
+        .course-item.selected {
+            background: #0078d4;
+            color: white;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #28a745;
+            color: #fff;
+            transition: transform 0.1s ease;
+        }
+
+        .copy-btn:hover {
+            background: #1e7e34;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+
+        .howto-btn-bottom {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #0078d4;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            background: transparent;
+            color: #0078d4;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .howto-btn-bottom:hover {
+            background: #0078d4;
+            color: #fff;
+        }
+
+        #output {
+            min-height: 650px;
+            padding: 25px;
+            border: 1px solid #d7e1eb;
+            border-radius: 10px;
+            background: #fff;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #000;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .toast-message {
+            position: relative;
+            margin-top: 15px;
+            background: #28a745;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            justify-content: center;
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .password-change-modal { z-index: 32000; }
+        .password-change-form { display: flex; flex-direction: column; gap: 10px; }
+        .password-change-form label { margin-bottom: 0; font-size: 13px; }
+        .password-change-form input { margin-bottom: 4px; }
+        .password-settings { margin: 18px 0; padding: 16px; border: 1px solid #dbe7f3; border-radius: 10px; background: #f8fbff; }
+        .password-settings-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .password-settings-actions button { flex: 1; min-width: 180px; padding: 10px 12px; border: 0; border-radius: 7px; background: #0069b8; color: white; cursor: pointer; font-size: 13px; }
+        .password-settings-actions button:hover { background: #005595; }
+        .password-settings-hint { color: #55657a; font-size: 12px; margin-top: 9px; }
+        #passwordChangeStatus { font-size: 13px; min-height: 18px; }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 30000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 12px;
+            width: 950px;
+            max-width: 95%;
+            max-height: 85%;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: #0078d4;
+            color: #fff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 16px;
+        }
+
+        .modal-close {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 4px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+            max-height: calc(85vh - 50px);
+            overflow-y: auto;
+        }
+
+        .add-sales-section {
+            background: #f8fbff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #dbe7f3;
+        }
+
+        .add-sales-section h4 {
+            margin-bottom: 12px;
+            color: #1d3557;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .form-row input {
+            flex: 2;
+            padding: 8px 12px;
+            font-size: 14px;
+            margin-bottom: 0;
+            border: 1px solid #cfd9e3;
+            border-radius: 6px;
+        }
+
+        .form-row select {
+            flex: 1;
+            padding: 8px 12px;
+            font-size: 14px;
+            margin-bottom: 0;
+            border: 1px solid #cfd9e3;
+            border-radius: 6px;
+        }
+
+        .add-btn {
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .add-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .sales-list-header {
+            background: #e8f0fe;
+            padding: 10px 12px;
+            font-weight: bold;
+            font-size: 12px;
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 0.8fr;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .sales-list-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .sales-row {
+            padding: 8px 12px;
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 0.8fr;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .sales-row:hover {
+            background: #f8fbff;
+        }
+
+        .region-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .region-india {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        .region-mea {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        .region-europe {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        .region-usa {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .delete-sales-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            width: 60px;
+        }
+
+        .visitor-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: #f0f7ff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0078d4;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .visitor-table-container {
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .visitor-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .visitor-table th,
+        .visitor-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .visitor-table th {
+            background: #e8f0fe;
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        .visitor-table tr:hover {
+            background: #f8fbff;
+        }
+
+        .delete-all-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .clear-btn {
+            background: #6c757d;
+        }
+
+        .region-info {
+            background: #e8f0fe;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            border-left: 3px solid #0078d4;
+        }
+
+        .session-info {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e8f0fe;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #1d3557;
+            text-align: center;
+        }
+
+        .howto-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 20000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .howto-content {
+            background: #fff;
+            border-radius: 16px;
+            width: 450px;
+            max-width: 90%;
+            overflow: hidden;
+        }
+
+        .howto-header {
+            background: linear-gradient(135deg, #0078d4, #005a9e);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .howto-body {
+            padding: 20px;
+        }
+
+        .simple-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            margin-bottom: 12px;
+            background: #f8fbff;
+            border-radius: 10px;
+            border-left: 4px solid #0078d4;
+        }
+
+        .step-icon {
+            font-size: 28px;
+            min-width: 45px;
+        }
+
+        .step-info strong {
+            display: block;
+            color: #1d3557;
+        }
+
+        .step-info span {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .howto-footer {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .close-howto-btn {
+            background: #0078d4;
+            color: #fff;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .course-stats-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .course-stat-card {
+            flex: 1;
+            background: #f0f7ff;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .course-stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0078d4;
+        }
+
+        .course-stat-label {
+            font-size: 11px;
+            color: #555;
+        }
+
+        .course-list-header {
+            background: #e8f0fe;
+            padding: 10px 12px;
+            font-weight: bold;
+            font-size: 12px;
+            display: grid;
+            grid-template-columns: 3fr 0.8fr;
+            border-radius: 8px 8px 0 0;
+            gap: 10px;
+        }
+
+        .course-list-container {
+            max-height: 350px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .course-row {
+            padding: 8px 12px;
+            display: grid;
+            grid-template-columns: 3fr 0.8fr;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .course-row:hover {
+            background: #f8fbff;
+        }
+
+        .delete-course-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            width: 60px;
+        }
+
+        .course-search-box {
+            width: 100%;
+            padding: 10px 14px;
+            margin-bottom: 15px;
+            border: 1px solid #cfd9e3;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .no-courses-msg {
+            padding: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .combo-section {
+            margin-bottom: 18px;
+            padding: 14px;
+            background: #fff8e6;
+            border: 1px solid #ffe4a3;
+            border-radius: 10px;
+        }
+
+        .combo-section label {
+            margin-bottom: 10px;
+        }
+
+        .combo-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .combo-row select {
+            margin-bottom: 0;
+        }
+
+        .combo-row select:disabled {
+            background: #f2f2f2;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .sync-note {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        @media(max-width:1000px) {
+            .main {
+                flex-direction: column;
+            }
+            .left-panel {
+                width: 100%;
+            }
+            .header-buttons {
+                position: static;
+                transform: none;
+                margin-top: 5px;
+            }
+            .header {
+                flex-direction: column;
+                padding-bottom: 15px;
+            }
+            .header-badge {
+                position: static;
+                transform: none;
+                margin-bottom: 5px;
+                display: inline-block;
+                width: fit-content;
+            }
+        }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2743977843413774"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <span class="header-badge">✨ Live Sales Sync v3.0</span>
+            Email Template Generator
+            <div class="header-buttons">
+                <button class="courses-btn" onclick="openCoursesManager()">📚 Manage Courses</button>
+                <button class="sales-manager-btn" onclick="openSalesManager()">👥 Manage Sales Persons</button>
+                <button class="admin-btn" onclick="openAdminLogs()">🔐 Admin</button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="left-panel">
+                <div class="section-title">📝 Input Details <span class="live-badge" title="Courses & Sales Persons sync live for everyone">🔴 LIVE</span></div>
+
+                <label>👤 Customer Name</label>
+                <input type="text" id="customer" placeholder="Enter Customer Name" onkeyup="autoGenerateTemplate()" onchange="autoGenerateTemplate()">
+
+                <label>✉️ Customer Email (To field in Thunderbird)</label>
+                <input type="email" id="toEmail" placeholder="customer@example.com" autocomplete="off">
+
+                <label>📚 Select Course</label>
+                <div class="course-input-wrapper">
+                    <input type="text" id="courseSearch" placeholder="Search by PMP, SSM, RTE or full course name..." autocomplete="off" onclick="showDropdown()" onkeyup="handleCourseKeyUp(event)" oninput="handleInputChange()" onkeydown="handleKeyNavigation(event)">
+                    <button class="clear-course-btn" id="clearCourseBtn" onclick="clearCourseInput()" title="Clear course">×</button>
+                </div>
+                <div id="courseDropdown" class="course-dropdown"></div>
+
+                <div class="combo-section">
+                    <label>🎁 Or Choose a Combo Course</label>
+                    <div class="combo-row">
+                        <select id="comboCategory" onchange="onComboCategoryChange()">
+                            <option value="">Select Combo Category</option>
+                        </select>
+                        <select id="comboCourseSelect" onchange="onComboCourseChange()" disabled>
+                            <option value="">Select Combo Course</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>👨‍💼 Select Sales Person</label>
+                <select id="sales" onchange="autoSelectRegion(); autoGenerateTemplate();">
+                    <option value="">Select Sales Person</option>
+                </select>
+                <div id="salesSyncStatus" role="status" style="font-size:11px; margin-top:-10px; margin-bottom:14px; color:#667085">🔄 Connecting to shared sales list…</div>
+
+                <div id="regionDisplay" class="region-info" style="display:none;">
+                    📍 <strong>Auto-selected Region:</strong> <span id="selectedRegion"></span>
+                </div>
+
+                <label>📮 Region Mailbox (CC)</label>
+                <select id="regionMailbox">
+                    <option value="">No region mailbox</option>
+                    <option value="apac@simpliaxis.com">APAC (apac@simpliaxis.com)</option>
+                    <option value="mea@simpliaxis.com">MEA (mea@simpliaxis.com)</option>
+                    <option value="europe@simpliaxis.com">Europe (europe@simpliaxis.com)</option>
+                    <option value="america@simpliaxis.com">America (america@simpliaxis.com)</option>
+                </select>
+
+                <div class="button-group">
+                    <button class="copy-btn" onclick="copyTemplate()">📋 Copy Template</button>
+                    <button class="copy-btn" id="thunderbirdBtn" onclick="openInThunderbird()" title="Opens a Thunderbird compose window: From hello@, To customer, CC sales person, Subject = course, body = template">✉️ Open in Thunderbird</button>
+                </div>
+
+                <div id="toastMessage" class="toast-message">
+                    <span>✓</span>
+                    <span id="toastText">Template Copied Successfully!</span>
+                </div>
+
+                <button class="howto-btn-bottom" onclick="showHowToPopup()">❓ How to Use</button>
+
+                <div class="session-info">
+                    🔒 Template copy is only allowed using the "Copy Template" button
+                </div>
+                <div class="sync-note">Courses & Sales Persons are shared and update automatically for all users of this link.</div>
+            </div>
+
+            <div class="right-panel">
+                <div class="section-title">📧 Generated Email Template</div>
+                <div id="output">✨ Your generated template will appear here...<br><br>Start by entering customer name, selecting a course, and choosing a sales person.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Manager Modal -->
+    <div id="coursesManagerModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📚 Manage Courses <span class="live-badge">🔴 LIVE</span></h3>
+                <button class="modal-close" onclick="closeCoursesManager()">✕</button>
+            </div>
+            <div class="modal-body" id="coursesManagerBody"></div>
+        </div>
+    </div>
+
+    <!-- Sales Manager Modal -->
+    <div id="salesManagerModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👥 Manage Sales Persons <span class="live-badge">🔴 LIVE</span></h3>
+                <button class="modal-close" onclick="closeSalesManager()">✕</button>
+            </div>
+            <div class="modal-body" id="salesManagerBody"></div>
+        </div>
+    </div>
+
+    <!-- Admin Logs Modal -->
+    <div id="adminLogsModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔐 Admin - Visitor IP Logs</h3>
+                <button class="modal-close" onclick="closeAdminLogs()">✕</button>
+            </div>
+            <div class="modal-body" id="adminLogsBody"></div>
+        </div>
+    </div>
+
+    <!-- Password management (Admin-only) -->
+    <div id="passwordChangeModal" class="modal-overlay password-change-modal" aria-hidden="true">
+        <div class="modal-content" style="max-width:520px;" role="dialog" aria-modal="true" aria-labelledby="passwordChangeTitle">
+            <div class="modal-header">
+                <h3 id="passwordChangeTitle">🔐 Change Password</h3>
+                <button class="modal-close" onclick="closePasswordChangeModal()" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <form class="password-change-form" id="passwordChangeForm" onsubmit="submitPasswordChange(event)">
+                    <p id="passwordChangeInstructions" class="password-settings-hint"></p>
+                    <label for="currentRolePassword">Current password</label>
+                    <input id="currentRolePassword" type="password" autocomplete="current-password" required placeholder="Enter current password" maxlength="256" />
+                    <label for="newRolePassword">New password</label>
+                    <input id="newRolePassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="8+ characters, include letters and numbers" />
+                    <label for="confirmRolePassword">Confirm new password</label>
+                    <input id="confirmRolePassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Re-enter new password" />
+                    <div id="passwordChangeStatus" role="status" aria-live="polite"></div>
+                    <button id="savePasswordBtn" class="add-btn" type="submit">🔒 Save New Password</button>
+                    <p class="password-settings-hint">Changes are saved securely on Netlify and work immediately for all visitors. No GitHub edit or redeploy is needed.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Popup -->
+    <div id="howtoPopup" class="howto-popup">
+        <div class="howto-content">
+            <div class="howto-header">
+                <h2>📖 How to Use</h2>
+                <p>Create professional email templates</p>
+            </div>
+            <div class="howto-body">
+                <div class="simple-step"><div class="step-icon">1️⃣</div><div class="step-info"><strong>Enter Customer Name</strong><span>Auto-capitalizes first letter</span></div></div>
+                <div class="simple-step"><div class="step-icon">2️⃣</div><div class="step-info"><strong>Select a Course</strong><span>Type or browse list • Press Enter to select</span></div></div>
+                <div class="simple-step"><div class="step-icon">🎁</div><div class="step-info"><strong>Or Pick a Combo</strong><span>Choose a combo category, then the specific combo course</span></div></div>
+                <div class="simple-step"><div class="step-icon">3️⃣</div><div class="step-info"><strong>Select Sales Person</strong><span>Region auto-detects automatically</span></div></div>
+                <div class="simple-step"><div class="step-icon">✨</div><div class="step-info"><strong>Auto-Generates</strong><span>Template appears instantly on right</span></div></div>
+                <div class="simple-step"><div class="step-icon">📋</div><div class="step-info"><strong>Copy Template</strong><span>Use the Copy Template button only</span></div></div>
+                <div class="simple-step"><div class="step-icon">📚</div><div class="step-info"><strong>Manage Courses</strong><span>Add or remove courses anytime — changes appear for everyone using this link</span></div></div>
+            </div>
+            <div class="howto-footer"><button class="close-howto-btn" onclick="closeHowToPopup()">Got it!</button></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // PREVENT COPY METHODS ONLY ON TEMPLATE AREA
+        // ============================================
+        const outputElement = document.getElementById('output');
+
+        document.addEventListener('keydown', function(e) {
+            const activeElement = document.activeElement;
+            const isOutputFocused = activeElement === outputElement || outputElement.contains(activeElement);
+            const isInputField = activeElement.tagName === 'INPUT' || activeElement.tagName === 'SELECT' || activeElement.tagName === 'TEXTAREA';
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C' || e.key === 'x' || e.key === 'X')) {
+                if (isOutputFocused && !isInputField) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    alert("❌ Not allowed! Please use the 'Copy Template' button to copy the template.");
+                    return false;
+                }
+            }
+        });
+
+        document.addEventListener('copy', function(e) {
+            const selection = window.getSelection();
+            const isTemplateSelected = selection.anchorNode && outputElement.contains(selection.anchorNode);
+            if (isTemplateSelected) {
+                e.preventDefault();
+                e.stopPropagation();
+                alert("❌ Not allowed! Please use the 'Copy Template' button to copy the template.");
+                return false;
+            }
+        });
+
+        document.addEventListener('cut', function(e) {
+            const selection = window.getSelection();
+            const isTemplateSelected = selection.anchorNode && outputElement.contains(selection.anchorNode);
+            if (isTemplateSelected) {
+                e.preventDefault();
+                e.stopPropagation();
+                alert("❌ Not allowed! Please use the 'Copy Template' button to copy the template.");
+                return false;
+            }
+        });
+
+        outputElement.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert("❌ Not allowed! Please use the 'Copy Template' button to copy the template.");
+            return false;
+        });
+
+        outputElement.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // ============================================
+        // ADMIN PASSWORD
+        // ============================================
+        // Different server-checked passwords for Admin/Courses and Sales Persons.
+        // Passwords are verified on the backend against hashed values in netlify/functions/auth.mjs; NEVER embed readable passwords here.
+        // Cache each entry only in this browser tab until reload or failed authentication.
+        let adminPasswordCache = '';
+        let salesPasswordCache = '';
+        function promptForAdminPassword() {
+            if (adminPasswordCache) return adminPasswordCache;
+            const value = window.prompt('Enter the ADMIN password for Admin and Manage Courses:');
+            if (!value) return null;
+            adminPasswordCache = value;
+            return value;
+        }
+        function promptForSalesPassword() {
+            if (salesPasswordCache) return salesPasswordCache;
+            const value = window.prompt('Enter the SALES password to add or remove sales persons:');
+            if (!value) return null;
+            salesPasswordCache = value;
+            return value;
+        }
+        function clearAdminPassword() { adminPasswordCache = ''; }
+        function clearSalesPassword() { salesPasswordCache = ''; }
+
+        // ============================================
+        // VISITOR LOGS STORAGE (per-device; not shared)
+        // ============================================
+        let visitorLogs = [];
+
+        function loadVisitorLogs() {
+            const saved = localStorage.getItem('visitorIPLogs');
+            if (saved) {
+                visitorLogs = JSON.parse(saved);
+            } else {
+                visitorLogs = [];
+            }
+        }
+
+        function saveVisitorLogs() {
+            localStorage.setItem('visitorIPLogs', JSON.stringify(visitorLogs));
+        }
+
+        function addVisitorLog(ip, country, countryCode) {
+            if (!ip || ip === 'Detecting...') return;
+            const existingIndex = visitorLogs.findIndex(log => log.ip === ip);
+            const now = new Date();
+            const timestamp = now.toLocaleString();
+            if (existingIndex !== -1) {
+                visitorLogs[existingIndex].lastSeen = timestamp;
+                visitorLogs[existingIndex].visitCount = (visitorLogs[existingIndex].visitCount || 1) + 1;
+                if (country && country !== 'Unknown') {
+                    visitorLogs[existingIndex].country = country;
+                    visitorLogs[existingIndex].countryCode = countryCode;
+                }
+            } else {
+                visitorLogs.push({
+                    ip: ip,
+                    country: country || 'Unknown',
+                    countryCode: countryCode || '',
+                    firstSeen: timestamp,
+                    lastSeen: timestamp,
+                    visitCount: 1
+                });
+            }
+            saveVisitorLogs();
+        }
+
+        // ============================================
+        // TEMPLATE COPY COUNT STORAGE (per-device; not shared)
+        // ============================================
+        let templateCopyCount = 0;
+
+        function loadTemplateCopyCount() {
+            const saved = localStorage.getItem('templateCopyCount');
+            if (saved) {
+                templateCopyCount = parseInt(saved) || 0;
+            } else {
+                templateCopyCount = 0;
+            }
+        }
+
+        function saveTemplateCopyCount() {
+            localStorage.setItem('templateCopyCount', templateCopyCount.toString());
+        }
+
+        function incrementTemplateCopyCount() {
+            templateCopyCount++;
+            saveTemplateCopyCount();
+        }
+
+        // ============================================
+        // IP DETECTION
+        // ============================================
+        async function fetchAndLogIP() {
+            try {
+                const response = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(8000) });
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.ip) {
+                        addVisitorLog(data.ip, data.country_name || 'Unknown', data.country_code || '');
+                        return;
+                    }
+                }
+            } catch (error) {}
+            try {
+                const response = await fetch('https://ipwho.is/', { signal: AbortSignal.timeout(5000) });
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.ip) {
+                        addVisitorLog(data.ip, data.country || 'Unknown', data.country_code || '');
+                        return;
+                    }
+                }
+            } catch (error) {}
+            try {
+                const response = await fetch('https://api.ipify.org?format=json', { signal: AbortSignal.timeout(4000) });
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.ip) {
+                        addVisitorLog(data.ip, 'Unknown', '');
+                        return;
+                    }
+                }
+            } catch (error) {}
+        }
+
+        // ============================================
+        // SHARED STORAGE — backed by a Netlify Function + Netlify Blobs
+        // (works when this site is deployed on Netlify with the
+        // /netlify/functions/data.js function included)
+        // ============================================
+        const SHARED_API = '/.netlify/functions/data';
+        const SALES_API = '/.netlify/functions/sales';
+
+        async function apiErrorMessage(res, role = '') {
+            let data = {};
+            try { data = await res.json(); } catch (_) {}
+            if (res.status === 401 || res.status === 403) {
+                if (role === 'admin') clearAdminPassword();
+                if (role === 'sales') clearSalesPassword();
+            }
+            return data.error || `Request failed (HTTP ${res.status})`;
+        }
+
+        // Public read-only keys; all updates require server-side admin verification.
+        const sharedStorage = {
+            async get(key) {
+                const res = await fetch(`${SHARED_API}?key=${encodeURIComponent(key)}`, { method: 'GET', cache: 'no-store' });
+                if (!res.ok) throw new Error(await apiErrorMessage(res));
+                const value = await res.text();
+                return value && value !== 'null' ? { key, value } : null;
+            },
+            async set(key, value) {
+                const pwd = promptForAdminPassword();
+                if (!pwd) throw new Error('Admin password is required to update the shared course list');
+                const res = await fetch(`${SHARED_API}?key=${encodeURIComponent(key)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'x-admin-password': pwd },
+                    body: value
+                });
+                if (!res.ok) throw new Error(await apiErrorMessage(res, 'admin'));
+                return { key, value };
+            }
+        };
+
+        // ============================================
+        // COMBO COURSES — grouped as shown on
+        // simpliaxis.com/combo-courses ("Unbeatable Saving Combo
+        // Schedule"): Scrum Alliance / Scaled Agile / PMI / Other.
+        //
+        // COMBO_FALLBACK is the bundled snapshot (used until the
+        // scheduled sync function has run at least once, or if a live
+        // sync temporarily fails). `comboData` is what's actually shown
+        // and gets replaced by the auto-synced version once available.
+        // ============================================
+        const COMBO_LABELS = {
+            scrumAlliance: "Scrum Alliance Combo",
+            scaledAgile: "Scaled Agile Combo",
+            pmi: "PMI Combo",
+            other: "Other Combo"
+        };
+
+        const COMBO_FALLBACK = {
+            scrumAlliance: [
+                "CSM Certification Training & A-CSM Certification Training",
+                "A-CSM Certification Training & CSP-SM Certification Training",
+                "CSPO Certification Training & A-CSPO Certification Training",
+                "A-CSPO Certification Training & CSP-PO Certification Training",
+                "A-CSM Certification Training & A-CSPO Certification Training",
+                "CSD Certification Training & A-CSD Certification Training",
+                "CAL 1 Certification Training & CAL 2 Certification Training",
+                "CSM Certification Training & CSPO Certification Training",
+                "CSM Certification Training & A-CSM Certification Training & CSP-SM Certification Training",
+                "CSPO Certification Training & A-CSPO Certification Training & CSP-PO Certification Training",
+                "CSM Certification Training & AI for Scrum Masters Micro-credential Course",
+                "CSPO Certification Training & AI for Product Owners Micro-credential Course",
+                "AI for Scrum Masters Micro-credential Course & AI for Product Owners Micro-credential Course",
+                "CSM Certification Training & AI for Scrum Master Micro-credential Course On demand",
+                "CSPO Certification Training & AI for Product Owners Micro-credential Course On demand",
+                "CAL 1 Certification Training & Agile Coaching Skills Course On Demand",
+                "CAL 2 Certification Training & Agile Coaching Skills Course On Demand"
+            ],
+            scaledAgile: [
+                "Leading SAFe Certification Training & SAFe RTE Certification Training",
+                "SSM Certification Training & SAFe RTE Certification Training",
+                "SAFe POPM Certification Training & SAFe RTE Certification Training",
+                "Leading SAFe Certification Training & SSM Certification Training",
+                "Leading SAFe Certification Training & SAFe POPM Certification Training",
+                "SSM Certification Training & SAFe POPM Certification Training",
+                "SAFe RTE Certification Training & SPC Certification Training",
+                "SAFe LPM Certification Training & SAFe APM Certification Training",
+                "Leading SAFe Certification Training & SAFe for Teams Certification Training",
+                "SSM Certification Training & SAFe for Teams Certification Training",
+                "SAFe POPM Certification Training & SAFe for Teams Certification Training",
+                "SPC Certification Training & ASPC Certification Path",
+                "SSM Certification Training & ASM Certification Path",
+                "Leading SAFe Certification Training & SSM Certification Training & SAFe POPM Certification Training"
+            ],
+            pmi: [
+                "PMP Certification Training & PgMP Certification Training",
+                "PMP Certification Training and Exam Bundle & PgMP Certification Training and Exam Bundle",
+                "PgMP Certification Training & PfMP Certification Training",
+                "PgMP Certification Training and Exam Bundle & PfMP Certification Training and Exam Bundle",
+                "PMP Certification Training and Exam Bundle + Study Hall",
+                "PMP Certification Training and Exam Bundle",
+                "PgMP Certification Training and Exam Bundle",
+                "PfMP Certification Training and Exam Bundle"
+            ],
+            other: [
+                "Leading SAFe Certification Training & PMP Certification Training and Exam bundle",
+                "SSM Certification Training & PMP Certification Training and Exam bundle",
+                "SAFe POPM Certification Training & PMP Certification Training and Exam bundle"
+            ]
+        };
+
+        // What's actually rendered — starts as the bundled fallback,
+        // replaced by auto-synced data once loadComboData() resolves.
+        let comboData = JSON.parse(JSON.stringify(COMBO_FALLBACK));
+
+        async function loadComboData() {
+            try {
+                const result = await sharedStorage.get('simpliaxisCombos');
+                if (result && result.value) {
+                    const parsed = JSON.parse(result.value);
+                    if (parsed && typeof parsed === 'object') {
+                        comboData = { ...comboData, ...parsed };
+                    }
+                }
+            } catch (e) {
+                // Not synced yet — keep using the bundled fallback
+                console.error('Could not load auto-synced combo data, using bundled defaults', e);
+            }
+        }
+
+        // Metadata about the most recent auto-sync run, shown in Admin panel
+        let simpliaxisLastSync = null;
+
+        async function loadSimpliaxisSyncStatus() {
+            try {
+                const result = await sharedStorage.get('simpliaxisLastSync');
+                if (result && result.value) {
+                    simpliaxisLastSync = JSON.parse(result.value);
+                }
+            } catch (e) { /* not synced yet */ }
+        }
+
+        function populateComboCategories() {
+            const sel = document.getElementById('comboCategory');
+            if (!sel) return;
+            let html = '<option value="">Select Combo Category</option>';
+            Object.keys(COMBO_LABELS).forEach(key => {
+                html += `<option value="${key}">${escapeHtml(COMBO_LABELS[key])}</option>`;
+            });
+            sel.innerHTML = html;
+        }
+
+        function onComboCategoryChange() {
+            const catKey = document.getElementById('comboCategory').value;
+            const courseSel = document.getElementById('comboCourseSelect');
+            if (!catKey) {
+                courseSel.innerHTML = '<option value="">Select Combo Course</option>';
+                courseSel.disabled = true;
+                return;
+            }
+            const list = comboData[catKey] || [];
+            let html = '<option value="">Select Combo Course</option>';
+            list.forEach(raw => {
+                const c = stripTrademark(raw);
+                html += `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`;
+            });
+            courseSel.innerHTML = html;
+            courseSel.disabled = false;
+        }
+
+        function onComboCourseChange() {
+            const value = document.getElementById('comboCourseSelect').value;
+            if (!value) return;
+            selectedCourseFullName = value;
+            document.getElementById('courseSearch').value = value;
+            document.getElementById('clearCourseBtn').style.display = 'flex';
+            autoGenerateTemplate();
+        }
+
+        // ============================================
+        // COURSES MANAGEMENT (SHARED storage — live for everyone)
+        // ============================================
+        let courses = [];
+
+        // Strips ® / ™ symbols (and tidies leftover double-spaces) from any
+        // course/combo text before it's shown or used in a generated email —
+        // a client-side safety net alongside the server-side stripping that
+        // already happens in the SimpliAxis sync function.
+        function stripTrademark(text) {
+            if (!text) return text;
+            return String(text).replace(/[®™℠]/g, "").replace(/\s{2,}/g, " ").trim();
+        }
+
+        // Normalized key used ONLY for de-duplication (lower-cased, trademark
+        // symbols and extra whitespace removed) so that e.g. "PMP®" and "pmp"
+        // and "PMP " all collapse to a single visible entry instead of
+        // showing as separate near-duplicates in the search dropdown.
+        function courseDedupeKey(text) {
+            return stripTrademark(text).toLowerCase();
+        }
+
+        // Official-course full names plus readable search/display abbreviations.
+        // All 189 sitemap courses appear in one list; there are no category headings.
+        // Some short labels are convenient search aliases, not certificate titles.
+        // Verified against https://www.simpliaxis.com/sitemap-html on 2026-11-20
+// Full titles match the sitemap with trademark symbols removed.
+// Short labels are navigation terms: official footer labels where published, otherwise readable aliases.
+const COURSE_CATALOG = [
+  { short: "CSM", name: "Certified ScrumMaster (CSM) Certification Training" },
+  { short: "CSPO", name: "Certified Scrum Product Owner (CSPO) Certification Training" },
+  { short: "A-CSM", name: "Advanced Certified ScrumMaster (A-CSM) Certification Training" },
+  { short: "A-CSPO", name: "Advanced Certified Scrum Product Owner (A-CSPO) Certification Training" },
+  { short: "CSD", name: "Certified Scrum Developer (CSD) Certification Training" },
+  { short: "Agile and Scrum", name: "Agile and Scrum Training", aliases: ["Agile & Scrum"] },
+  { short: "PMI-ACP", name: "PMI Agile Certified Practitioner (PMI-ACP) Certification Training" },
+  { short: "PSM-1", name: "Professional Scrum Master I (PSM I) Certification Training", aliases: ["PSM I"] },
+  { short: "CASP 1", name: "Certified Agile Scaling Practitioner 1 (CASP 1) Training" },
+  { short: "CAF", name: "Agile Coaching Skills - Certified Facilitator (CAF) Training" },
+  { short: "PSM A", name: "Professional Scrum Master Advanced (PSM A) Certification Training", aliases: ["PSM II","PSM 2","Professional Scrum Master Advanced","PSM-A"] },
+  { short: "CAL1", name: "Certified Agile Leadership I (CAL 1) Certification Training", aliases: ["CAL 1"] },
+  { short: "A-CSD", name: "Advanced Certified Scrum Developer (A-CSD) Certification Training" },
+  { short: "ICP-ACC", name: "ICAgile Certified Professional in Agile Coaching (ICP-ACC) Certification Training" },
+  { short: "PSK", name: "Professional Scrum with Kanban (PSK) Certification Training" },
+  { short: "PSPO-1", name: "Professional Scrum Product Owner I (PSPO I) Certification Training", aliases: ["PSPO","Professional Scrum Product Owner I","PSPO I"] },
+  { short: "PSD", name: "Professional Scrum Developer (PSD) Certification Training" },
+  { short: "CSP-SM", name: "Certified Scrum Professional - ScrumMaster (CSP-SM) Certification Training" },
+  { short: "CAL2", name: "Certified Agile Leadership II (CAL 2) Certification Training", aliases: ["CAL 2"] },
+  { short: "PSPO Advance", name: "Professional Scrum Product Owner - Advanced (PSPO-A) Certification Training", aliases: ["PSPO Advanced","PSPO II","PSPO-A"] },
+  { short: "ICP-CAT", name: "ICAgile Coaching Agile Transformations (ICP-CAT) Certification Training" },
+  { short: "PAL-E", name: "Professional Agile Leadership Essentials (PAL-E) Certification Training" },
+  { short: "BDD", name: "Behaviour Driven Development (BDD) Training" },
+  { short: "TDD", name: "Test Driven Development (TDD) Training" },
+  { short: "ICP-ENT", name: "ICAgile Agility in the Enterprise (ICP-ENT) Certification Training" },
+  { short: "ICP", name: "ICAgile(ICP) Fundamental Certification Training", aliases: ["ICAgile Fundamentals"] },
+  { short: "Manage Agile Projects Using Scrum", name: "Manage Agile Projects Using Scrum Training", aliases: ["Scrum Project Mgmt"] },
+  { short: "Agile for Executives", name: "Agile for Executives Training" },
+  { short: "Agile for Managers", name: "Agile for Managers Training" },
+  { short: "Agile Product Owner", name: "Agile Product Owner Training" },
+  { short: "APS", name: "Applying Professional Scrum (APS) Certification Training" },
+  { short: "Agile Release Planning", name: "Agile Release Planning Training" },
+  { short: "CSP-PO", name: "Certified Scrum Professional - Product Owner (CSP-PO) Certification Training" },
+  { short: "Agile Project Management", name: "Agile Project Management Training", aliases: ["Agile PM"] },
+  { short: "JIRA", name: "Jira Software – Hands-on Professional Training", aliases: ["Jira Agile"] },
+  { short: "ICP-LEA", name: "ICAgile Agile Leadership (ICP-LEA) Certification Course Training" },
+  { short: "ICP-PDM", name: "ICAgile Product Management (ICP-PDM) Certification Training" },
+  { short: "ICP-APM", name: "ICAgile Agile Project & Delivery Management (ICP-APM) Training", aliases: ["ICAgile Agile Project Delivery Management"] },
+  { short: "PSPBM", name: "Professional Scrum Product Backlog Management (PSPBM) Skills Certification Course" },
+  { short: "ICP-APO", name: "ICAgile Agile Product Ownership (ICP-APO) Certification Training" },
+  { short: "APK", name: "Applying Professional Kanban(APK) Course" },
+  { short: "ICP-ATF", name: "ICAgile Agile Team Facilitation Certification (ICP-ATF) Training" },
+  { short: "ICP-FAI", name: "ICAgile Foundations of AI (ICP-FAI) Certification Training" },
+  { short: "ICP-LPM", name: "ICAgile Lean Portfolio Management (ICP-LPM) Certification Training", aliases: ["ICAgile Lean Portfolio Management"] },
+  { short: "ICP-PDV", name: "ICAgile People Development (ICP-PDV) Certification Training" },
+  { short: "ICP-SYS", name: "ICAgile Systems Coaching (ICP-SYS) Certification Training" },
+  { short: "ICP-BAF", name: "ICAgile Business Agility Foundations (ICP-BAF) Certification Training" },
+  { short: "PSM-AI", name: "Professional Scrum Master - AI Essentials (PSM-AI) Certification Training", aliases: ["PSM AI Essentials"] },
+  { short: "PSPO-AI", name: "Professional Scrum Product Owner - AI Essentials (PSPO-AI) Certification Training", aliases: ["PSPO AI Essentials"] },
+  { short: "ICP-ORG", name: "ICAgile Adaptive Org Design (ICP-ORG) Certification Training" },
+  { short: "Leading SAFe", name: "AI-Empowered Leading SAFe (6.0) Training with SAFe Agilist Certification", aliases: ["Leading SAFe (6.0)","SAFe Agilist","Leading SAFe Certification Training","AI-Empowered Leading SAFe"] },
+  { short: "SSM", name: "AI-Empowered SAFe Scrum Master (SSM) Certification Training", aliases: ["AI-SSM","SAFe Scrum Master","SAFe Scrum Master (SSM) Certification Training","AI-Empowered SSM"] },
+  { short: "SAFe POPM", name: "AI-Empowered SAFe Product Owner/Product Manager (POPM) Certification Training", aliases: ["AI-Empowered SAFe POPM","Product Owner Product Manager","POPM","SAFe Product Owner/Product Manager (POPM) Certification Training"] },
+  { short: "SASM", name: "AI-Empowered SAFe 6.0 Advanced Scrum Master (SASM) Certification Training", aliases: ["SAFe SASM","SAFe Advanced Scrum Master","SAFe Advanced Scrum Master (SASM) Certification Training","AI-Empowered SASM"] },
+  { short: "SAFe RTE", name: "AI-Empowered SAFe 6.0 Release Train Engineer (RTE) Certification Training", aliases: ["Release Train Engineer","RTE","SAFe Release Train Engineer (RTE) Certification Training","AI-Empowered SAFe RTE"] },
+  { short: "SAFe SPC", name: "AI-Empowered SAFe 6.0 Practice Consultant (SPC) Certification Training", aliases: ["SPC","SAFe Practice Consultant"] },
+  { short: "SAFe LPM", name: "SAFe 6.0 Lean Portfolio Management (LPM) Certification Training", aliases: ["LPM","Lean Portfolio Management","SAFe Lean Portfolio Management (LPM) Certification Training"] },
+  { short: "SAFe APM", name: "SAFe 6.0 Agile Product Management (APM) Certification Training", aliases: ["APM","Agile Product Management","SAFe Agile Product Management (APM) Certification Training"] },
+  { short: "ASPC", name: "AI-Empowered Advanced SAFe Practice Consultant (ASPC) Certification Path", aliases: ["Advanced SAFe Practice Consultant (ASPC) Certification Training","AI-Empowered ASPC","ASPC Certification Training"] },
+  { short: "SAFe for Teams", name: "AI-Empowered SAFe 6.0 for Teams Certification Training", aliases: ["SAFe Practitioner","SP"] },
+  { short: "SAFe Architects", name: "SAFe 6.0 Architects Certification Training", aliases: ["ARCH"] },
+  { short: "SAFe DevOps", name: "SAFe 6.0 DevOps Certification Training", aliases: ["SAFe DevOps Practitioner","SDP","SAFe DevOps Certification Training"] },
+  { short: "SAFe ASE", name: "SAFe 6.0 Agile Software Engineering Certification Training", aliases: ["SAFe Agile Software Engineering","ASE"] },
+  { short: "Advanced Facilitator: Value Stream Mapping", name: "Advanced Facilitator: Value Stream Mapping Micro-Credential Course", aliases: ["Value Stream Mapping"] },
+  { short: "Responsible AI with SAFe", name: "Achieving Responsible AI with SAFe Micro-credential Course", aliases: ["Responsible AI SAFe"] },
+  { short: "Launching AI-Native ARTs", name: "Launching AI-Native ARTs Certification Training" },
+  { short: "Large Solution SAFe", name: "Large Solution SAFe Certification Training Course" },
+  { short: "Leading SAFe for Government", name: "AI-Empowered Leading SAFe 6.0 for Government Certification Training", aliases: ["SAFe Government"] },
+  { short: "AI-Native SAFe Fundamentals", name: "AI-Native SAFe Fundamentals Certification Training Course" },
+  { short: "AHRE", name: "Agile HR Explorer (AHRE) Training and Certification" },
+  { short: "Advanced Scrum Master Path", name: "Advanced Scrum Master Certification Path", aliases: ["ASM Path"] },
+  { short: "Advanced Facilitator: Conflict & Collaboration", name: "Advanced Facilitator: Conflict & Collaboration Micro-Credential Course", aliases: ["Conflict & Collaboration"] },
+  { short: "SAFe for Hardware", name: "SAFe for Hardware Certification Training", aliases: ["SAFe Hardware"] },
+  { short: "AI-Native Foundations", name: "AI-Native Foundations Certification Training Course" },
+  { short: "AI-Native Change Agent", name: "AI-Native Change Agent Certification Training Course" },
+  { short: "PMP", name: "Project Management Professional (PMP) Certification Training", aliases: ["Project Management Professional"] },
+  { short: "Prince2 F+P", name: "PRINCE2 Foundation & Practitioner Certification Training", aliases: ["PRINCE2 F&P"] },
+  { short: "Prince2 F", name: "PRINCE2 Foundation Certification Training", aliases: ["PRINCE2 Foundation"] },
+  { short: "Prince2 P", name: "PRINCE2 Practitioner Certification Training", aliases: ["PRINCE2 Practitioner"] },
+  { short: "CAPM", name: "Certified Associate in Project Management (CAPM) Certification Training", aliases: ["Certified Associate in Project Management"] },
+  { short: "PRINCE2 Agile Foundation", name: "PRINCE2 Agile Foundation Certification Training" },
+  { short: "Primavera P6 20.12", name: "Primavera P6 v 20.12 Certification Training" },
+  { short: "PRINCE2 Agile Practitioner", name: "PRINCE2 Agile Practitioner Certification Training" },
+  { short: "PRINCE2 Agile F&P", name: "PRINCE2 Agile Foundation and Practitioner Certification Training" },
+  { short: "PgMP", name: "Program Management Professional (PgMP) Certification Training", aliases: ["Program Management Professional"] },
+  { short: "Project Management Fundamentals", name: "Project Management Fundamental Training", aliases: ["PM Fundamentals"] },
+  { short: "PfMP", name: "Portfolio Management Professional (PfMP) Certification Training", aliases: ["Portfolio Management Professional"] },
+  { short: "DAF", name: "Disciplined Agile Foundations (DAF) Training" },
+  { short: "CPMAI", name: "Certified Professional in Managing AI (CPMAI) Certification Training", aliases: ["PMI-CPMAI"] },
+  { short: "Primavera P6 Fundamentals", name: "Primavera P6 Professional Fundamentals Certification Training" },
+  { short: "PMT", name: "Project Management Techniques Training", aliases: ["PM Techniques"] },
+  { short: "PMI-SP", name: "PMI Scheduling Professional Certification Training", aliases: ["PMI Scheduling Professional"] },
+  { short: "MSP F&P", name: "MSP Foundation and Practitioner 5th Edition", aliases: ["MSP","MSP Foundation and Practitioner"] },
+  { short: "PMI-CP", name: "PMI Construction Professional Certification Training Course", aliases: ["PMI Construction Professional"] },
+  { short: "Business Case Writing", name: "Business Case Writing Training" },
+  { short: "CM", name: "Conflict Management Training", aliases: ["Conflict Management"] },
+  { short: "CBAP", name: "Certified Business Analysis Professional (CBAP) Certification Training" },
+  { short: "Change Management", name: "Change Management Training" },
+  { short: "CCBA", name: "Certification of Capability in Business Analysis (CCBA) Certification Training" },
+  { short: "ECBA", name: "Entry Certificate in Business Analysis (ECBA) Certification Training" },
+  { short: "IIBA-AAC", name: "Agile Analysis Certification (IIBA-AAC) Training" },
+  { short: "Generative AI for Business & IT Leaders", name: "Generative AI for Business & IT Leaders & Managers Training", aliases: ["GenAI Business Leaders"] },
+  { short: "Generative AI for Business Analysts", name: "Generative AI for Business Analysts & Functional IT Consultants Training", aliases: ["GenAI Business Analysts"] },
+  { short: "Cloud Fundamentals for Business Managers", name: "Cloud Fundamentals for Business Managers & Product Managers Training", aliases: ["Cloud Fundamentals Managers"] },
+  { short: "Generative AI Architect Advanced", name: "Generative AI Architect - Advanced Program Training", aliases: ["GenAI Architect Advanced"] },
+  { short: "Introduction to Generative AI", name: "Introduction to Generative AI Training", aliases: ["GenAI Intro"] },
+  { short: "Generative AI for Agile Leaders", name: "Generative AI for Agile Leaders Training", aliases: ["GenAI Agile Leaders"] },
+  { short: "Generative AI for Scrum Masters", name: "Generative AI for Scrum Masters Training", aliases: ["GenAI Scrum Masters"] },
+  { short: "Generative AI in HR", name: "Generative AI in HR Certification Course", aliases: ["GenAI HR"] },
+  { short: "Generative AI for Software Developers", name: "Generative AI for Software Developers Course", aliases: ["GenAI Developers"] },
+  { short: "Generative AI for Project Managers", name: "Generative AI for Project Managers Training", aliases: ["GenAI Project Managers"] },
+  { short: "Prompt Engineering", name: "Prompt Engineering Course" },
+  { short: "Generative AI for Product Owners/Managers", name: "Generative AI for Product Owners-Product Managers Certification Training", aliases: ["GenAI PO/PM"] },
+  { short: "Mastering Generative AI Tools", name: "Mastering Generative AI Tools Online", aliases: ["GenAI Tools"] },
+  { short: "Agentic AI Foundation", name: "Agentic AI Foundation Training Course" },
+  { short: "Agentic AI Practitioner", name: "Agentic AI Practitioner Training Course" },
+  { short: "CCA-F", name: "Claude Certified Architect – Foundations (CCA-F) Training Course" },
+  { short: "AI for CXOs", name: "AI For CXOs Workshop" },
+  { short: "Agentic AI Engineering", name: "Agentic AI Engineering with Anthropic Claude Technologies Training Course", aliases: ["Agentic AI Claude"] },
+  { short: "Forward Deployed Architect", name: "Forward Deployed Architect Program" },
+  { short: "AI-Native BDD", name: "AI-Native Development Using BDD Training" },
+  { short: "Agentic AI with Azure AI Foundry", name: "Agentic AI with Azure AI Foundry Program", aliases: ["Agentic AI Azure"] },
+  { short: "Agentic AI for Software Testers", name: "Agentic AI for Software Testers Workshop", aliases: ["Agentic AI Testers"] },
+  { short: "AIGP", name: "Artificial Intelligence Governance Professional Training", aliases: ["AI Governance Professional"] },
+  { short: "Agentic AI Engineering Workshop", name: "Agentic AI Engineering Workshop" },
+  { short: "AI Applications & SDLC Automation", name: "Production Grade AI Applications & SDLC Automation with OpenAI Technologies Workshop", aliases: ["OpenAI SDLC Automation"] },
+  { short: "Agentic AI with AWS Bedrock", name: "Agentic AI with AWS Bedrock Workshop", aliases: ["Agentic AI AWS Bedrock"] },
+  { short: "AI Engineering with GCP Vertex AI", name: "AI Engineering with GCP Vertex AI Workshop", aliases: ["AI GCP Vertex"] },
+  { short: "Agentic and Generative AI", name: "Agentic and Generative AI Workshop for IT Services Business Leaders & Managers", aliases: ["Agentic & GenAI IT Leaders"] },
+  { short: "Forward Deployed Engineer", name: "Forward Deployed Engineering Program" },
+  { short: "Business Productivity with Agentic AI", name: "Business Productivity & Automation with Agentic AI Workshop", aliases: ["Agentic AI Productivity"] },
+  { short: "Agentic AI for Business Transformation", name: "Agentic AI for Business Transformation Workshop", aliases: ["Agentic AI Business Transformation"] },
+  { short: "Agentic Software Development Engineer", name: "Agentic Software Development Engineer Program", aliases: ["Agentic SDE"] },
+  { short: "AI for Software Architects", name: "AI for Software Architects Certification", aliases: ["AI Software Architects"] },
+  { short: "Agentic AI Career Accelerator", name: "Agentic AI Career Accelerator" },
+  { short: "Agile OKRs", name: "Agile Objectives and Key Results (Agile OKRs) MicroCredential Training" },
+  { short: "AI for Scrum Master", name: "AI for Scrum Masters Micro-credential Course", aliases: ["AI for Scrum Masters","AI Scrum Masters"] },
+  { short: "AI-PO", name: "AI for Product Owners Micro-credential Training", aliases: ["AI for Product Owners","AI Product Owners"] },
+  { short: "Scrum Essentials", name: "Scrum Essentials" },
+  { short: "Conflict Management Skills", name: "Conflict Management Skills Course", aliases: ["Conflict Skills"] },
+  { short: "SBK", name: "Scrum Better with Kanban (SBK) Micro-credential Training" },
+  { short: "ICAgile AI for Product Planning", name: "ICAgile AI for Product Planning Micro-credential Course Training", aliases: ["AI Product Planning"] },
+  { short: "ICAgile AI for Product Metrics", name: "ICAgile AI for Product Metrics Micro Credential Course Training", aliases: ["AI Product Metrics"] },
+  { short: "ICAgile AI for Stakeholder Management", name: "ICAgile AI for Stakeholder Management Micro Credential Course Certification Training", aliases: ["AI Stakeholder Management"] },
+  { short: "ICAgile AI for Product Discovery", name: "ICAgile AI for Product Discovery Micro Credential Course Training", aliases: ["AI Product Discovery"] },
+  { short: "ICAgile AI for Product Strategy", name: "ICAgile AI for Product Strategy Micro-Credential Course", aliases: ["AI Product Strategy"] },
+  { short: "ICAgile AI for Customer Insights", name: "ICAgile AI for Customer Insights Micro-credential Training", aliases: ["AI Customer Insights"] },
+  { short: "UX and Design for Agile Teams", name: "UX and Design for Agile Teams Micro-credential Course", aliases: ["UX Agile Teams"] },
+  { short: "Agile Coaching Skills", name: "Agile Coaching Skills Micro-credential Training" },
+  { short: "Applied Agentic AI", name: "Applied Agentic AI Certification Training Course" },
+  { short: "Data Science with Python", name: "Data Science With Python Training", aliases: ["Data Science Python"] },
+  { short: "Python Django (PD)", name: "Python Django (PD) Training", aliases: ["Python Django"] },
+  { short: "Introduction to AI and ML", name: "Introduction to Artificial Intelligence and Machine Learning (AI and ML) Training", aliases: ["AI & ML Intro"] },
+  { short: "Artificial Intelligence (AI)", name: "Artificial Intelligence (AI) Training", aliases: ["AI Training"] },
+  { short: "Data Science", name: "Data Science Training" },
+  { short: "Extreme Programming Practitioner", name: "Extreme Programming Practitioner Training", aliases: ["XP Practitioner"] },
+  { short: "AI for Agile Leaders", name: "Certified Artificial Intelligence For Agile Leaders Training", aliases: ["AI Agile Leaders"] },
+  { short: "SSBB", name: "Lean Six Sigma Black Belt Certification Training", aliases: ["Six Sigma Black Belt","Lean Six Sigma Black Belt","LSSBB"] },
+  { short: "SSGB", name: "Lean Six Sigma Green Belt Training", aliases: ["Six Sigma Green Belt","Lean Six Sigma Green Belt","LSSGB"] },
+  { short: "SSYB", name: "Lean Six Sigma Yellow Belt Training", aliases: ["Six Sigma Yellow Belt","LSSYB"] },
+  { short: "SSYB - 4 Hours Crash Course", name: "Lean Six Sigma Yellow Belt Training - 4 Hours Crash Course", aliases: ["LSSYB Crash Course"] },
+  { short: "RCA", name: "Root Cause Analysis (RCA) Training" },
+  { short: "ISO/IEC 42001 Lead Implementer", name: "ISO-IEC 42001: 2023 Lead Implementer Certification Training", aliases: ["ISO 42001 Lead Implementer"] },
+  { short: "AI-Augmented Lean Six Sigma Master", name: "AI-Augmented Lean Six Sigma Master Certification Program", aliases: ["AI LSS Master"] },
+  { short: "DevOps Foundation", name: "DevOps Foundation Certification Training" },
+  { short: "Docker and Kubernetes", name: "Docker and Kubernetes Training", aliases: ["Docker & Kubernetes"] },
+  { short: "DevSecOps Foundation", name: "DevSecOps Foundation Certification Training" },
+  { short: "Angular JS", name: "Angular JS Training", aliases: ["AngularJS"] },
+  { short: "React Native", name: "React Native Training" },
+  { short: "React JS", name: "React JS Training", aliases: ["ReactJS"] },
+  { short: "Python for Beginners", name: "Python for Beginners Training", aliases: ["Python Beginners"] },
+  { short: "UX Design", name: "UX Design Training" },
+  { short: "ITIL 4 Foundation", name: "ITIL 4 Foundation Certification Training", aliases: ["ITIL 4"] },
+  { short: "ITIL5", name: "ITIL 5 Foundation Certification Training", aliases: ["ITIL 5 Foundation","ITIL 5"] },
+  { short: "ITIL AI Governance", name: "ITIL AI Governance (Version 5) Certification Training", aliases: ["ITIL 5 AI Governance"] },
+  { short: "AWS SysOps", name: "AWS SysOps Administrator Certification Training" },
+  { short: "AWS DevOps Engineer", name: "AWS DevOps Engineer Certification Training" },
+  { short: "AWS Cloud Practitioner", name: "AWS Cloud Practitioner Certification Training" },
+  { short: "AWS Solutions Architect Professional", name: "AWS Certified Solutions Architect Professional Certification Training", aliases: ["AWS SA Pro"] },
+  { short: "Cloud Computing with AWS", name: "Cloud Computing with AWS Training", aliases: ["AWS Cloud Computing"] },
+  { short: "Python Programming", name: "Python Programming Training" },
+  { short: "PCI DSS", name: "PCI DSS Training" },
+  { short: "AZ-400", name: "Microsoft AZ-400: Designing and Implementing Microsoft DevOps Solutions Training" },
+  { short: "Power BI", name: "Microsoft Power BI Training" },
+  { short: "AZ-900", name: "Microsoft Azure Fundamentals AZ-900 Certification Training" },
+  { short: "AZ-104", name: "AZ-104 Microsoft Azure Administrator Training" },
+  { short: "AZ-204", name: "Microsoft Azure Developer Associate (AZ-204) Certification Course" },
+  { short: "CISSP", name: "Certified Information Systems Security Professional (CISSP) Training" },
+  { short: "AZ-305", name: "Microsoft Certified Azure Solutions Architect Expert (AZ-305) Certification Training" },
+];
+        const DEFAULT_COURSES = COURSE_CATALOG.map(course => course.name);
+        const CATALOG_BY_NAME = new Map(
+            COURSE_CATALOG.map(course => [courseDedupeKey(course.name), course])
+        );
+        const NEW_CATALOG_COURSE = "Agentic Software Development Engineer Program";
+        const COURSE_CATALOG_VERSION = "simpliaxis-verified-sitemap-2026-11-20-v2";
+        let selectedCourseFullName = "";
+
+        function courseMetadata(name) {
+            return CATALOG_BY_NAME.get(courseDedupeKey(name)) || null;
+        }
+
+        function normalizeCourseSearch(value) {
+            return stripTrademark(String(value || ""))
+                .toLowerCase().replace(/[–—]/g, "-")
+                .replace(/[^a-z0-9]+/g, " ").trim();
+        }
+
+        function courseShortLabel(name) {
+            const meta = courseMetadata(name);
+            return meta ? meta.short : name;
+        }
+
+        // Keep official full course names EXACTLY as listed in the SimpliAxis
+        // sitemap (minus trademark symbols). Short labels stay in search only.
+        // Adding the short label to the full name previously produced incorrect
+        // constructions such as "(POPM) (AI-Empowered SAFe POPM)".
+        const LEGACY_COURSE_NAMES = new Map([
+            ["jira software training for agile projects", "Jira Software – Hands-on Professional Training"]
+        ]);
+        function normalizeOfficialCourseName(rawName) {
+            const text = stripTrademark(String(rawName || ""));
+            const legacy = LEGACY_COURSE_NAMES.get(courseDedupeKey(text));
+            return legacy || text;
+        }
+        function normalizeStoredCourses(list) {
+            const seen = new Set();
+            return list.filter(x => typeof x === 'string').map(normalizeOfficialCourseName).filter(name => {
+                const key = courseDedupeKey(name);
+                if (!name || seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        }
+        function formatCourseForEmail(rawName) {
+            return normalizeOfficialCourseName(rawName);
+        }
+
+        function matchingCourseFullName(label) {
+            const query = normalizeCourseSearch(label);
+            if (!query) return "";
+            const matches = courses.filter(name => {
+                const meta = courseMetadata(name);
+                return [name, formatCourseForEmail(name), ...(meta ? [meta.short, ...(meta.aliases || [])] : [])]
+                    .some(term => normalizeCourseSearch(term) === query);
+            });
+            return matches.length === 1 ? matches[0] : "";
+        }
+
+
+        // Read-only on page load: never re-add deleted courses on every visit.
+        // A saved list, including [], always takes precedence over bundled defaults.
+        async function loadCourses() {
+            try {
+                const result = await sharedStorage.get('courses');
+                if (result) {
+                    const parsed = JSON.parse(result.value);
+                    if (!Array.isArray(parsed)) throw new Error('Invalid course list');
+                    courses = normalizeStoredCourses(parsed);
+                } else {
+                    courses = [...DEFAULT_COURSES];
+                }
+            } catch (e) {
+                console.error('Could not load shared courses', e);
+                if (courses.length === 0) courses = [...DEFAULT_COURSES];
+            }
+            renderCourseDropdown();
+        }
+
+        // Auto-synced individual courses from SimpliAxis used to be merged
+        // into the Select Course dropdown here. That merge has been removed
+        // so unwanted, auto-scraped courses no longer show up — Select
+        // Course now only ever shows the manually-managed (pasted) list.
+        let autoCourses = [];
+
+        async function saveCourses() {
+            try {
+                await sharedStorage.set('courses', JSON.stringify(courses));
+                return true;
+            } catch (e) {
+                console.error('Failed to save shared courses:', e);
+                showToast('Course update not saved: ' + e.message, false);
+                return false;
+            }
+        }
+
+        // Admin-only one-time sync for sites that already saved old course data.
+        // New catalog defaults alone never overwrite a saved Netlify course list.
+        async function applyOfficialCourseNames() {
+            if (!confirm('Update the SHARED course list to all 189 official SimpliAxis sitemap courses? Any custom courses you added will be kept. Previously deleted official courses will be restored.')) return;
+            const btn = document.getElementById('syncOfficialCourseNamesBtn');
+            if (btn) btn.disabled = true;
+            try {
+                // Read the latest snapshot first, to protect concurrent custom additions.
+                const result = await sharedStorage.get('courses');
+                const serverList = result ? JSON.parse(result.value) : courses;
+                if (!Array.isArray(serverList)) throw new Error('Invalid shared course list');
+                const latest = normalizeStoredCourses(serverList);
+                const official = new Set(DEFAULT_COURSES.map(courseDedupeKey));
+                // The one renamed legacy Jira title must not be retained as custom.
+                const oldNames = new Set(LEGACY_COURSE_NAMES.keys());
+                const extras = latest.filter(name =>
+                    !official.has(courseDedupeKey(name)) && !oldNames.has(courseDedupeKey(name))
+                );
+                const corrected = normalizeStoredCourses([...DEFAULT_COURSES, ...extras]);
+                // Commit only after the server has accepted the admin password.
+                await sharedStorage.set('courses', JSON.stringify(corrected));
+                courses = corrected;
+                renderCourseDropdown();
+                const filter = document.getElementById('courseSearchFilter');
+                renderCoursesManagerContent(filter ? filter.value : '');
+                showToast(`Updated 189 official courses; preserved ${extras.length} custom course(s).`, true);
+            } catch (e) {
+                console.error('Failed to sync verified courses:', e);
+                showToast('Could not update official course list: ' + e.message, false);
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function renderCourseDropdown() {
+            const dd = document.getElementById('courseDropdown');
+            if (!dd) return;
+            const seen = new Map();
+            courses.forEach(raw => {
+                const full = stripTrademark(raw);
+                if (full && !seen.has(courseDedupeKey(full))) seen.set(courseDedupeKey(full), full);
+            });
+            const alphabetized = [...seen.values()].sort((a, b) =>
+                courseShortLabel(a).localeCompare(courseShortLabel(b), undefined, { numeric: true })
+            );
+            dd.innerHTML = alphabetized.map(full => {
+                const short = courseShortLabel(full);
+                const meta = courseMetadata(full);
+                const searchTerms = [full, short, ...(meta ? (meta.aliases || []) : [])]
+                    .map(normalizeCourseSearch).join(' ');
+                return `<div class="course-item" data-course="${escapeHtml(full)}" ` +
+                    `data-search="${escapeHtml(searchTerms)}" onclick="selectCourse(this)">` +
+                    `<span class="course-short">${escapeHtml(short)}</span>` +
+                    (short === full ? '' : `<span class="course-full">${escapeHtml(formatCourseForEmail(full))}</span>`) +
+                    `</div>`;
+            }).join('');
+        }
+
+        async function addCourse(name) {
+            name = stripTrademark(name);
+            if (!name || courses.some(c => courseDedupeKey(c) === courseDedupeKey(name))) return false;
+            const old = [...courses];
+            courses.push(name);
+            courses.sort();
+            if (!await saveCourses()) { courses = old; return false; }
+            renderCourseDropdown();
+            return true;
+        }
+
+        async function deleteCourse(name) {
+            if (!courses.includes(name)) return false;
+            const old = [...courses];
+            courses = courses.filter(c => c !== name);
+            if (!await saveCourses()) { courses = old; return false; }
+            renderCourseDropdown();
+            return true;
+        }
+
+        // ============================================
+        // SALES PERSONS MANAGEMENT (SHARED storage — live for everyone)
+        // ============================================
+        let salesPersons = [];
+        let selectedRegionValue = '';
+        let salesLastChange = '';
+
+        function setSalesSyncStatus(message, isError = false) {
+            const el = document.getElementById('salesSyncStatus');
+            if (!el) return;
+            el.textContent = message;
+            el.style.color = isError ? '#b42318' : '#2b6b3b';
+        }
+
+        // Always fetch authoritative data. No browser can re-seed a deleted name.
+        async function loadSalesData() {
+            try {
+                const res = await fetch(SALES_API, { cache: 'no-store' });
+                if (!res.ok) throw new Error(await apiErrorMessage(res));
+                const data = await res.json();
+                if (!Array.isArray(data.salesPersons)) throw new Error('Invalid shared sales list');
+                salesLastChange = data.updatedAt || '';
+                const old = JSON.stringify(salesPersons);
+                salesPersons = data.salesPersons;
+                if (old !== JSON.stringify(salesPersons)) {
+                    refreshSalesDropdown();
+                    const modalOpen = document.getElementById('salesManagerModal').style.display === 'flex';
+                    // Do not discard in-progress typing in the Add Sales Person field.
+                    if (modalOpen && document.activeElement?.id !== 'newSalesName') renderSalesManagerContent();
+                }
+                setSalesSyncStatus('🟢 LIVE · Shared with all visitors · auto-updates every 15 seconds');
+                return true;
+            } catch (e) {
+                console.error('Could not sync shared sales persons:', e);
+                setSalesSyncStatus('⚠️ Sales list unavailable — check Netlify function', true);
+                return false;
+            }
+        }
+
+        function refreshSalesDropdown() {
+            const dropdown = document.getElementById('sales');
+            if (!dropdown) return;
+            const previousValue = dropdown.value;
+            dropdown.innerHTML = '<option value="">Select Sales Person</option>';
+            salesPersons.forEach(person => {
+                const option = document.createElement('option');
+                option.value = `${person.name}|${person.id}`;
+                option.textContent = person.name +
+                    ' (' + regionLabel(person.region) + ')';
+                dropdown.appendChild(option);
+            });
+            if (previousValue && [...dropdown.options].some(o => o.value === previousValue)) {
+                dropdown.value = previousValue;
+            } else if (previousValue) {
+                dropdown.value = '';
+                selectedRegionValue = '';
+                document.getElementById('regionDisplay').style.display = 'none';
+                autoGenerateTemplate();
+            }
+        }
+
+        async function sendSalesChange(payload) {
+            const password = promptForSalesPassword();
+            if (!password) return null;
+            const res = await fetch(SALES_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-admin-password': password },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error(await apiErrorMessage(res, 'sales'));
+            const data = await res.json();
+            if (!Array.isArray(data.salesPersons)) throw new Error('The backend returned an invalid list');
+            salesPersons = data.salesPersons;
+            salesLastChange = data.updatedAt || '';
+            refreshSalesDropdown();
+            renderSalesManagerContent();
+            setSalesSyncStatus('🟢 LIVE · Saved for every visitor');
+            return data;
+        }
+
+        async function addSalesPerson() {
+            const nameInput = document.getElementById('newSalesName');
+            const regionInput = document.getElementById('newSalesRegion');
+            const addBtn = document.querySelector('#salesManagerBody .add-btn');
+            const name = nameInput.value.trim();
+            const region = regionInput.value;
+            if (!name) return showToast('Please enter a name', false);
+            if (addBtn) addBtn.disabled = true;
+            try {
+                const result = await sendSalesChange({ action: 'add', name, region });
+                if (result) showToast(`${name} (${regionLabel(region)}) added for everyone!`, true);
+            } catch (e) {
+                showToast('Sales person not added: ' + e.message, false);
+            } finally {
+                if (addBtn && addBtn.isConnected) addBtn.disabled = false;
+            }
+        }
+
+        async function deleteSalesPerson(id) {
+            const person = salesPersons.find(p => String(p.id) === String(id));
+            if (!person || !confirm(`Remove "${person.name}" from ${regionLabel(person.region)} for ALL website users?`)) return;
+            try {
+                const result = await sendSalesChange({ action: 'delete', id: person.id });
+                if (result) showToast(`${person.name} removed for everyone!`, true);
+            } catch (e) {
+                showToast('Sales person not removed: ' + e.message, false);
+            }
+        }
+
+        function renderSalesManagerContent() {
+            const container = document.getElementById('salesManagerBody');
+            const totalSales = salesPersons.length;
+            const indiaCount = salesPersons.filter(p => p.region === 'india').length;
+            const meaCount = salesPersons.filter(p => p.region === 'mea').length;
+            const europeCount = salesPersons.filter(p => p.region === 'europe').length;
+            const usaCount = salesPersons.filter(p => p.region === 'usa').length;
+            const rows = salesPersons.length ? salesPersons.map(person => {
+                const regionClass = person.region === 'india' ? 'region-india' : (person.region === 'mea' ? 'region-mea' : person.region === 'europe' ? 'region-europe' : 'region-usa');
+                const regionText = regionLabel(person.region);
+                return `<div class="sales-row">
+                    <div><strong>${escapeHtml(person.name)}</strong></div>
+                    <div><span class="region-badge ${regionClass}">${regionText}</span></div>
+                    <div><button class="delete-sales-btn" onclick='deleteSalesPerson(${JSON.stringify(person.id)})'>Delete</button></div>
+                </div>`;
+            }).join('') : '<div style="padding:25px;text-align:center;color:#667085">No sales persons currently available</div>';
+            container.innerHTML = `
+                <div class="add-sales-section">
+                    <h4>➕ Add New Sales Person (shared for everyone)</h4>
+                    <div class="form-row">
+                        <input type="text" id="newSalesName" placeholder="Enter name" maxlength="90">
+                        <select id="newSalesRegion">
+                            <option value="india">APAC</option>
+                            <option value="mea">MEA</option>
+                            <option value="europe">Europe</option>
+                            <option value="usa">USA</option>
+                        </select>
+                    </div>
+                    <button class="add-btn" onclick="addSalesPerson()">Add Sales Person</button>
+                    <p style="font-size:12px;color:#667085;margin-top:10px">You can add the same person in multiple regions (e.g., Ajay — APAC, Ajay — MEA, Ajay — Europe, Ajay — USA). Only an identical name within the same region is blocked. Each region entry is independent. The Sales password is required to add or delete, and changes sync to all visitors.</p>
+                </div>
+                <div class="visitor-stats" style="margin-bottom:18px">
+                    <div class="stat-card"><div class="stat-number">${totalSales}</div><div class="stat-label">Total</div></div>
+                    <div class="stat-card"><div class="stat-number">${indiaCount}</div><div class="stat-label">APAC</div></div>
+                    <div class="stat-card"><div class="stat-number">${meaCount}</div><div class="stat-label">MEA</div></div>
+                    <div class="stat-card"><div class="stat-number">${europeCount}</div><div class="stat-label">Europe</div></div>
+                    <div class="stat-card"><div class="stat-number">${usaCount}</div><div class="stat-label">USA</div></div>
+                </div>
+                <h4 style="margin-bottom:10px">📋 Live Sales Persons</h4>
+                <div class="sales-list-header"><div>Name</div><div>Region</div><div>Action</div></div>
+                <div class="sales-list-container">${rows}</div>
+            `;
+        }
+
+        async function openSalesManager() {
+            await loadSalesData();
+            renderSalesManagerContent();
+            document.getElementById('salesManagerModal').style.display = 'flex';
+        }
+
+        function closeSalesManager() {
+            document.getElementById('salesManagerModal').style.display = 'none';
+        }
+
+        // ============================================
+        // COURSES MANAGER MODAL
+        // ============================================
+        async function openCoursesManager() {
+            await loadCourses(); // pull latest shared data before showing the manager
+            renderCoursesManagerContent();
+            document.getElementById('coursesManagerModal').style.display = 'flex';
+        }
+
+        function closeCoursesManager() {
+            document.getElementById('coursesManagerModal').style.display = 'none';
+        }
+
+        function renderCoursesManagerContent(filterText = '') {
+            const container = document.getElementById('coursesManagerBody');
+            const filter = normalizeCourseSearch(filterText);
+            const filtered = filter ? courses.filter(c => {
+                const meta = courseMetadata(c);
+                return [c, ...(meta ? [meta.short, ...(meta.aliases || [])] : [])]
+                    .some(value => normalizeCourseSearch(value).includes(filter));
+            }) : courses;
+            let courseListHtml = '';
+            if (filtered.length === 0) {
+                courseListHtml = '<div class="no-courses-msg">No courses found</div>';
+            } else {
+                filtered.forEach(course => {
+                    courseListHtml += `
+                        <div class="course-row">
+                            <div><strong>${escapeHtml(courseShortLabel(course))}</strong>${courseShortLabel(course) === course ? '' : `<div style="font-size:11px;color:#64748b;">${escapeHtml(course)}</div>`}</div>
+                            <div><button class="delete-course-btn" onclick="deleteCourseFromManager('${escapeHtml(course).replace(/'/g, "\\'")}')">Delete</button></div>
+                        </div>
+                    `;
+                });
+            }
+            container.innerHTML = `
+                <div class="add-sales-section">
+                    <h4>➕ Add New Course</h4>
+                    <div class="form-row" style="flex-direction:column; gap:8px;">
+                        <input type="text" id="newCourseName" placeholder="Enter full course name" onkeypress="if(event.key==='Enter'){addCourseFromManager();}">
+                        <button class="add-btn" onclick="addCourseFromManager()">Add Course</button>
+                    </div>
+                </div>
+                <div style="margin-bottom:16px; padding:12px; border:1px solid #b9d4e8; border-radius:8px; background:#f4f9ff;">
+                    <button id="syncOfficialCourseNamesBtn" class="add-btn" style="background:#0069b8;" onclick="applyOfficialCourseNames()">Update All 189 Official SimpliAxis Course Names</button>
+                    <p style="font-size:12px;color:#526273;margin-top:8px">One-time Admin password required. Replaces outdated saved course names, restores all 189 official sitemap courses, and keeps custom courses you added. Other website settings are unchanged.</p>
+                </div>
+                <div class="course-stats-row">
+                    <div class="course-stat-card">
+                        <div class="course-stat-number">${courses.length}</div>
+                        <div class="course-stat-label">Total Courses</div>
+                    </div>
+                    <div class="course-stat-card" style="background:#fff3e0;">
+                        <div class="course-stat-number" style="color:#f57c00;">${courses.filter(c => c.includes('SAFe') || c.includes('PMI') || c.includes('PMP') || c.includes('Project')).length}</div>
+                        <div class="course-stat-label">PM/SAFe</div>
+                    </div>
+                    <div class="course-stat-card" style="background:#e3f2fd;">
+                        <div class="course-stat-number" style="color:#1976d2;">${courses.filter(c => c.includes('AI') || c.includes('Generative') || c.includes('Machine') || c.includes('Data')).length}</div>
+                        <div class="course-stat-label">AI/Data</div>
+                    </div>
+                </div>
+                <input type="text" class="course-search-box" id="courseSearchFilter" placeholder="🔍 Search courses..." oninput="renderCoursesManagerContent(this.value)">
+                <div class="course-list-header">
+                    <div>Course Name</div>
+                    <div>Action</div>
+                </div>
+                <div class="course-list-container">${courseListHtml}</div>
+            `;
+            const searchBox = document.getElementById('courseSearchFilter');
+            if (searchBox && filterText) {
+                searchBox.value = filterText;
+                searchBox.focus();
+            }
+        }
+
+        async function addCourseFromManager() {
+            const input = document.getElementById('newCourseName');
+            const name = input.value.trim();
+            if (!name) {
+                showToast('Please enter a course name', false);
+                return;
+            }
+            if (courses.includes(name)) {
+                showToast('Course already exists!', false);
+                return;
+            }
+            if (!await addCourse(name)) return;
+            input.value = '';
+            const searchBox = document.getElementById('courseSearchFilter');
+            const currentFilter = searchBox ? searchBox.value : '';
+            renderCoursesManagerContent(currentFilter);
+            showToast(`"${name}" added successfully!`, true);
+        }
+
+        async function deleteCourseFromManager(name) {
+            if (!confirm(`Delete course: "${name}"?`)) return;
+            if (!await deleteCourse(name)) return;
+            const searchBox = document.getElementById('courseSearchFilter');
+            const currentFilter = searchBox ? searchBox.value : '';
+            renderCoursesManagerContent(currentFilter);
+            showToast(`"${name}" deleted`, true);
+        }
+
+        // ============================================
+        // LIVE SYNC — poll shared storage so other users'
+        // course/sales-person edits show up automatically
+        // ============================================
+        function startLiveSync() {
+            setInterval(async () => {
+                // Don't refresh mid-edit inside the manager modals to avoid disrupting typing
+                const coursesModalOpen = document.getElementById('coursesManagerModal').style.display === 'flex';
+                const salesModalOpen = document.getElementById('salesManagerModal').style.display === 'flex';
+
+                try {
+                    const result = await sharedStorage.get('courses');
+                    if (result && result.value) {
+                        const latest = JSON.parse(result.value);
+                        const corrected = normalizeStoredCourses(latest);
+                        if (JSON.stringify(corrected) !== JSON.stringify(courses)) {
+                            courses = corrected;
+                            renderCourseDropdown();
+                            filterCourses();
+                            if (coursesModalOpen) {
+                                const searchBox = document.getElementById('courseSearchFilter');
+                                renderCoursesManagerContent(searchBox ? searchBox.value : '');
+                            }
+                        }
+                    }
+                } catch (e) { /* ignore transient errors */ }
+
+                await loadSalesData();
+
+                // Auto-synced individual courses (from simpliaxis.com) are no
+                // longer pulled into the Select Course dropdown — intentionally
+                // not polled here anymore.
+
+                // Auto-synced combo courses (from simpliaxis.com)
+                try {
+                    const result = await sharedStorage.get('simpliaxisCombos');
+                    if (result && result.value) {
+                        const latest = JSON.parse(result.value);
+                        if (JSON.stringify(latest) !== JSON.stringify(comboData)) {
+                            comboData = { ...comboData, ...latest };
+                            const catSel = document.getElementById('comboCategory');
+                            const courseSel = document.getElementById('comboCourseSelect');
+                            if (catSel && catSel.value) {
+                                const currentVal = courseSel ? courseSel.value : '';
+                                onComboCategoryChange();
+                                if (currentVal && courseSel && [...courseSel.options].some(o => o.value === currentVal)) {
+                                    courseSel.value = currentVal;
+                                }
+                            }
+                        }
+                    }
+                } catch (e) { /* not synced yet, ignore */ }
+
+                // Sync status metadata (for the Admin panel)
+                try {
+                    const result = await sharedStorage.get('simpliaxisLastSync');
+                    if (result && result.value) {
+                        simpliaxisLastSync = JSON.parse(result.value);
+                    }
+                } catch (e) { /* not synced yet, ignore */ }
+            }, 15000); // every 15 seconds
+        }
+
+        // ============================================
+        // ADMIN LOGS
+        // ============================================
+        let isAdminAuthenticated = false;
+
+        async function openAdminLogs() {
+            // The Netlify data function checks the Admin password independently from the Sales password.
+            const password = promptForAdminPassword();
+            if (!password) return;
+            try {
+                const res = await fetch(`${SHARED_API}?action=verify`, {
+                    method: 'POST',
+                    headers: { 'x-admin-password': password }
+                });
+                if (!res.ok) throw new Error(await apiErrorMessage(res, 'admin'));
+                isAdminAuthenticated = true;
+                renderAdminLogsContent();
+                document.getElementById('adminLogsModal').style.display = 'flex';
+            } catch (e) { isAdminAuthenticated = false; showToast('Admin verification failed: ' + e.message, false); }
+        }
+
+        function getFlagEmoji(countryCode) {
+            if (!countryCode || countryCode.length !== 2) return '🌐';
+            const codePoints = countryCode.toUpperCase().split('').map(ch => 127397 + ch.charCodeAt(0));
+            return String.fromCodePoint(...codePoints);
+        }
+
+        function renderAdminLogsContent() {
+            const container = document.getElementById('adminLogsBody');
+            const totalVisitors = visitorLogs.length;
+            const totalVisits = visitorLogs.reduce((sum, log) => sum + (log.visitCount || 1), 0);
+            const countries = [...new Set(visitorLogs.map(log => log.country).filter(c => c && c !== 'Unknown'))];
+            let syncStatusHtml = '';
+            if (simpliaxisLastSync) {
+                const when = new Date(simpliaxisLastSync.at).toLocaleString();
+                const status = simpliaxisLastSync.coursesApplied && simpliaxisLastSync.combosApplied
+                    ? '✅ Applied'
+                    : '⚠️ Skipped (scrape looked too small — kept previous data)';
+                const sources = simpliaxisLastSync.sources
+                    ? ` (sitemap: ${simpliaxisLastSync.sources.sitemapCourses}, combo-page: ${simpliaxisLastSync.sources.comboPageCourses})`
+                    : '';
+                syncStatusHtml = `
+                    <div style="background:#e8f5e9; border-left:3px solid #28a745; padding:10px; border-radius:6px; margin-bottom:15px; font-size:12px;">
+                        🔄 <strong>SimpliAxis auto-sync</strong> — last run: ${when}<br>
+                        Found ${simpliaxisLastSync.coursesFound} courses${sources}, ${simpliaxisLastSync.combosFound} combos. ${status}
+                    </div>`;
+            } else {
+                syncStatusHtml = `
+                    <div style="background:#fff3cd; border-left:3px solid #ffc107; padding:10px; border-radius:6px; margin-bottom:15px; font-size:12px;">
+                        🔄 <strong>SimpliAxis auto-sync</strong> — hasn't run yet. It runs automatically once a day, or trigger it now via <code>/.netlify/functions/sync-simpliaxis-now</code>.
+                    </div>`;
+            }
+            let tableRows = '';
+            if (visitorLogs.length === 0) {
+                tableRows = '<tr><td colspan="6" style="text-align:center; padding:40px;">No visitors recorded yet</td></tr>';
+            } else {
+                visitorLogs.slice().reverse().forEach(log => {
+                    const flag = getFlagEmoji(log.countryCode);
+                    tableRows += `<tr><td>${flag}</td><td>${escapeHtml(log.country || 'Unknown')}</td><td><code>${escapeHtml(log.ip)}</code></td><td>${log.firstSeen || 'N/A'}</td><td>${log.lastSeen || 'N/A'}</td><td>${log.visitCount || 1}</td></tr>`;
+                });
+            }
+            container.innerHTML = `
+                <div style="background:#fff3cd; border-left:3px solid #ffc107; padding:10px; border-radius:6px; margin-bottom:15px; font-size:12px;">
+                    ℹ️ Visitor logs and copy count are tracked per-device (this browser only). Courses, Combos and Sales Persons are the shared, live lists.
+                </div>
+                ${syncStatusHtml}
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+                    <div class="visitor-stats" style="margin-bottom:0;">
+                        <div class="stat-card"><div class="stat-number">${totalVisitors}</div><div class="stat-label">Unique</div></div>
+                        <div class="stat-card"><div class="stat-number">${totalVisits}</div><div class="stat-label">Visits</div></div>
+                        <div class="stat-card"><div class="stat-number">${countries.length}</div><div class="stat-label">Countries</div></div>
+                        <div class="stat-card"><div class="stat-number">${templateCopyCount}</div><div class="stat-label">📋 Copied</div></div>
+                        <div class="stat-card"><div class="stat-number">${courses.length}</div><div class="stat-label">📚 Courses</div></div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="delete-all-btn clear-btn" onclick="refreshLogsDisplay()" style="background:#28a745;">🔄 Refresh</button>
+                        <button class="delete-all-btn" onclick="clearAllLogs()" style="background:#dc3545;">🗑️ Clear All</button>
+                    </div>
+                </div>
+                <div class="password-settings">
+                    <h4>🔐 Password Management</h4>
+                    <div class="password-settings-hint">Change your password directly from this website. You must enter the current password.</div>
+                    <div class="password-settings-actions">
+                        <button type="button" onclick="openPasswordChangeModal('admin')">🔐 Change Admin Password</button>
+                        <button type="button" onclick="openPasswordChangeModal('sales')">👥 Change Sales Password</button>
+                    </div>
+                    <p class="password-settings-hint">To change the Sales password, you must be signed in as Admin and also know the current Sales password.</p>
+                </div>
+                <div class="visitor-table-container"><table class="visitor-table"><thead><tr><th>🌍</th><th>Country</th><th>IP Address</th><th>First Visit</th><th>Last Visit</th><th>Visits</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+            `;
+        }
+
+        function clearAllLogs() {
+            if (confirm('Delete ALL visitor logs?')) {
+                visitorLogs = [];
+                saveVisitorLogs();
+                renderAdminLogsContent();
+                showToast('All logs cleared!', true);
+            }
+        }
+
+        function refreshLogsDisplay() {
+            loadVisitorLogs();
+            renderAdminLogsContent();
+            showToast('Refreshed!', true);
+        }
+
+        function closeAdminLogs() {
+            closePasswordChangeModal();
+            isAdminAuthenticated = false;
+            document.getElementById('adminLogsModal').style.display = 'none';
+        }
+
+        // ============================================
+        // PASSWORD MANAGEMENT — SERVER-SIDE NETLIFY BLOBS
+        // ============================================
+        let passwordChangeRole = null;
+        function openPasswordChangeModal(role) {
+            if (!isAdminAuthenticated || !adminPasswordCache || !['admin', 'sales'].includes(role)) {
+                showToast('Open Admin using your Admin password first', false);
+                return;
+            }
+            passwordChangeRole = role;
+            const label = role === 'admin' ? 'Admin' : 'Sales';
+            document.getElementById('passwordChangeForm').reset();
+            document.getElementById('passwordChangeTitle').textContent = `🔐 Change ${label} Password`;
+            document.getElementById('passwordChangeInstructions').textContent = role === 'admin'
+                ? 'Enter your current Admin password, then choose a new Admin password.'
+                : 'Enter your current Sales password, then choose a new Sales password. Admin permission is also verified.';
+            document.getElementById('passwordChangeStatus').textContent = '';
+            document.getElementById('passwordChangeModal').style.display = 'flex';
+            document.getElementById('passwordChangeModal').setAttribute('aria-hidden', 'false');
+            document.getElementById('currentRolePassword').focus();
+        }
+        function closePasswordChangeModal() {
+            const modal = document.getElementById('passwordChangeModal');
+            if (!modal) return;
+            modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true');
+            document.getElementById('passwordChangeForm')?.reset();
+            passwordChangeRole = null;
+        }
+        async function submitPasswordChange(event) {
+            event.preventDefault();
+            const role = passwordChangeRole;
+            if (!isAdminAuthenticated || !adminPasswordCache || !['admin', 'sales'].includes(role)) return;
+            const currentPassword = document.getElementById('currentRolePassword').value;
+            const newPassword = document.getElementById('newRolePassword').value;
+            const confirmPassword = document.getElementById('confirmRolePassword').value;
+            const status = document.getElementById('passwordChangeStatus');
+            const saveButton = document.getElementById('savePasswordBtn');
+            const error = newPassword.length < 8 || newPassword.length > 128
+                ? 'Use a password of 8–128 characters.'
+                : (!/[A-Za-z]/.test(newPassword) || !/[0-9]/.test(newPassword))
+                    ? 'New password must contain at least one letter and one number.'
+                    : (newPassword !== confirmPassword ? 'The new passwords do not match.' : '');
+            if (error) { status.textContent = '❌ ' + error; status.style.color = '#c62828'; return; }
+            saveButton.disabled = true;
+            status.textContent = 'Saving new password securely…';
+            status.style.color = '#1d3557';
+            try {
+                const res = await fetch('/.netlify/functions/password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-password': adminPasswordCache
+                    },
+                    body: JSON.stringify({ role, currentPassword, newPassword }),
+                    cache: 'no-store'
+                });
+                if (!res.ok) throw new Error(await apiErrorMessage(res));
+                if (role === 'admin') adminPasswordCache = newPassword;
+                if (role === 'sales') salesPasswordCache = newPassword;
+                status.textContent = `✅ ${role === 'admin' ? 'Admin' : 'Sales'} password changed successfully.`;
+                status.style.color = '#15803d';
+                document.getElementById('currentRolePassword').value = '';
+                document.getElementById('newRolePassword').value = '';
+                document.getElementById('confirmRolePassword').value = '';
+                showToast('Password updated — changes are live', true);
+            } catch (error) {
+                if (error.message.includes('Admin password is incorrect')) isAdminAuthenticated = false;
+                status.textContent = '❌ ' + error.message;
+                status.style.color = '#c62828';
+            } finally {
+                saveButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ============================================
+        // EMAIL GENERATOR FUNCTIONS
+        // ============================================
+        function showHowToPopup() { document.getElementById('howtoPopup').style.display = 'flex'; }
+        function closeHowToPopup() { document.getElementById('howtoPopup').style.display = 'none'; }
+
+        function autoGenerateTemplate() {
+            let customer = document.getElementById("customer").value;
+            const courseInput = document.getElementById("courseSearch").value;
+            const selectedCourse = selectedCourseFullName || matchingCourseFullName(courseInput) || courseInput;
+            let course = formatCourseForEmail(selectedCourse);
+            let salesValue = document.getElementById("sales").value;
+            let region = selectedRegionValue;
+            if (!customer && !course && !salesValue) {
+                document.getElementById("output").innerHTML = "✨ Your generated template will appear here...<br><br>Start by entering customer name, selecting a course, and choosing a sales person.";
+                return;
+            }
+            if (!salesValue) {
+                document.getElementById("output").innerHTML = "⚠️ Please select a Sales Person...";
+                return;
+            }
+            if (!customer) {
+                document.getElementById("output").innerHTML = "⚠️ Please enter Customer Name...";
+                return;
+            }
+            if (!course) {
+                document.getElementById("output").innerHTML = "⚠️ Please select a Course...";
+                return;
+            }
+            if (!region) {
+                document.getElementById("output").innerHTML = "⚠️ Region not detected. Please select a valid Sales Person...";
+                return;
+            }
+            let sales = salesValue.split('|')[0];
+            let formattedCustomer = capitalizeName(customer);
+            let signature = "";
+            if (region === "india") {
+                signature = `Regards,<br><b>Team Support</b><br><b>Business Manager</b><br><b>+91 9611723780 | +61-272025160</b>`;
+            } else if (region === "mea" || region === "europe") {
+                signature = `Regards,<br><b>Team Support</b><br><b>Business Manager</b><br><b>+44-1414890048 | +91 9611710069</b>`;
+            } else if (region === "usa") {
+                signature = `Regards,<br><b>Team Support</b><br><b>USA - +1-361-998-9988</b><br><b>CAN - +1-249-500-3143</b>`;
+            }
+            let template = `Hi ${escapeHtml(formattedCustomer)},<br><br>Greetings!<br><br>Thank you for your interest shown for our <b>${escapeHtml(course)}</b>.<br><br>Your query is being forwarded to my colleague <b>${escapeHtml(sales)} (In cc)</b> who will be providing you with all the necessary information. Meanwhile, please share the below information so that we could assist you accordingly.<br><br>1. Participant count:<br>2. Preferred dates:<br>3. Private/Public session:<br>4. Contact number:<br><br>@${escapeHtml(sales)} - Please share the information and do the needful.<br><br>${signature}`;
+            document.getElementById("output").innerHTML = template;
+        }
+
+        function capitalizeName(name) {
+            if (!name) return name;
+            return name.split(' ').map(word => {
+                if (word.length === 0) return word;
+                return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+            }).join(' ');
+        }
+
+        function handleCourseKeyUp(event) { filterCourses(); autoGenerateTemplate(); }
+
+        function handleInputChange() {
+            selectedCourseFullName = "";
+            const clearBtn = document.getElementById('clearCourseBtn');
+            document.getElementById('courseSearch').value.length > 0 ? clearBtn.style.display = 'flex' : clearBtn.style.display = 'none';
+            filterCourses();
+            autoGenerateTemplate();
+        }
+
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toastMessage');
+            const toastText = document.getElementById('toastText');
+            if (window.toastTimeout) clearTimeout(window.toastTimeout);
+            toastText.innerHTML = message;
+            const iconSpan = toast.querySelector('span:first-child');
+            iconSpan.innerHTML = isSuccess ? '✓' : '⚠️';
+            toast.style.backgroundColor = isSuccess ? '#28a745' : '#dc3545';
+            toast.classList.add('show');
+            window.toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function clearCourseInput() {
+            selectedCourseFullName = "";
+            document.getElementById('courseSearch').value = '';
+            document.getElementById('clearCourseBtn').style.display = 'none';
+            filterCourses();
+            resetComboSelectors();
+            autoGenerateTemplate();
+            currentSelectedIndex = -1;
+        }
+
+        let currentSelectedIndex = -1;
+        let visibleItems = [];
+
+        function handleKeyNavigation(event) {
+            const items = document.getElementsByClassName('course-item');
+            const dropdown = document.getElementById('courseDropdown');
+            visibleItems = Array.from(items).filter(item => item.style.display !== 'none');
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                if (dropdown.style.display === 'none') dropdown.style.display = 'block';
+                if (currentSelectedIndex >= 0 && visibleItems[currentSelectedIndex]) visibleItems[currentSelectedIndex].classList.remove('selected');
+                currentSelectedIndex = Math.min(currentSelectedIndex + 1, visibleItems.length - 1);
+                if (visibleItems[currentSelectedIndex]) {
+                    visibleItems[currentSelectedIndex].classList.add('selected');
+                    visibleItems[currentSelectedIndex].scrollIntoView({ block: 'nearest' });
+                }
+            } else if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                if (dropdown.style.display === 'none') dropdown.style.display = 'block';
+                if (currentSelectedIndex >= 0 && visibleItems[currentSelectedIndex]) visibleItems[currentSelectedIndex].classList.remove('selected');
+                currentSelectedIndex = Math.max(currentSelectedIndex - 1, 0);
+                if (visibleItems[currentSelectedIndex]) {
+                    visibleItems[currentSelectedIndex].classList.add('selected');
+                    visibleItems[currentSelectedIndex].scrollIntoView({ block: 'nearest' });
+                }
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                if (visibleItems.length > 0) {
+                    let courseToSelect = (currentSelectedIndex >= 0 && visibleItems[currentSelectedIndex]) ? visibleItems[currentSelectedIndex] : visibleItems[0];
+                    if (courseToSelect) {
+                        selectCourse(courseToSelect);
+                        dropdown.style.display = 'none';
+                        currentSelectedIndex = -1;
+                    }
+                }
+            } else if (event.key === 'Escape') {
+                dropdown.style.display = 'none';
+                currentSelectedIndex = -1;
+            }
+        }
+
+        function showDropdown() { document.getElementById("courseDropdown").style.display = "block"; filterCourses(); }
+
+        function filterCourses() {
+            const entered = document.getElementById('courseSearch').value;
+            // After selecting a course, the search input shows the full title
+            // including its abbreviation. Clicking the field should still
+            // offer all courses instead of hiding the dropdown on an exact match.
+            const isSelectedDisplay = selectedCourseFullName &&
+                entered === formatCourseForEmail(selectedCourseFullName);
+            const input = isSelectedDisplay ? '' : normalizeCourseSearch(entered);
+            const items = document.getElementsByClassName('course-item');
+            let has = false;
+            for (let i = 0; i < items.length; i++) {
+                const indexed = items[i].dataset.search || normalizeCourseSearch(items[i].innerText);
+                const show = !input || indexed.includes(input);
+                items[i].style.display = show ? 'block' : 'none';
+                if (show) has = true;
+            }
+            const dd = document.getElementById('courseDropdown');
+            if (!has && input) dd.style.display = 'none';
+            else if (input || dd.style.display === 'block') dd.style.display = 'block';
+            currentSelectedIndex = -1;
+        }
+
+        function selectCourse(el) {
+            const full = el.dataset.course || el.innerText;
+            selectedCourseFullName = full;
+            // Display the complete title WITH its abbreviation, not only 'SSM'.
+            // Keep the original name in selectedCourseFullName for template logic.
+            document.getElementById('courseSearch').value = formatCourseForEmail(full);
+            document.getElementById('courseDropdown').style.display = 'none';
+            document.getElementById('clearCourseBtn').style.display = 'flex';
+            currentSelectedIndex = -1;
+            resetComboSelectors();
+            autoGenerateTemplate();
+        }
+
+        function resetComboSelectors() {
+            const catSel = document.getElementById('comboCategory');
+            const courseSel = document.getElementById('comboCourseSelect');
+            if (catSel) catSel.value = '';
+            if (courseSel) {
+                courseSel.innerHTML = '<option value="">Select Combo Course</option>';
+                courseSel.disabled = true;
+            }
+        }
+
+        // india -> APAC, usa -> America, mea -> MEA (switch to Europe in the dropdown if needed)
+        function setRegionMailbox(region) {
+            const map = { india: 'apac@simpliaxis.com', mea: 'mea@simpliaxis.com', usa: 'america@simpliaxis.com' };
+            const sel = document.getElementById('regionMailbox');
+            if (sel) sel.value = map[region] || '';
+        }
+
+        function autoSelectRegion() {
+            let salesValue = document.getElementById("sales").value;
+            if (!salesValue) {
+                document.getElementById("regionDisplay").style.display = "none";
+                selectedRegionValue = "";
+                setRegionMailbox('');
+                autoGenerateTemplate();
+                return;
+            }
+            const salesId = salesValue.split('|')[1];
+            const selected = salesPersons.find(p => String(p.id) === String(salesId));
+            if (selected) {
+                selectedRegionValue = selected.region;
+                setRegionMailbox(selected.region);
+                let regionText = regionLabel(selected.region) + " Region";
+                document.getElementById("selectedRegion").innerHTML = regionText;
+                document.getElementById("regionDisplay").style.display = "block";
+            } else {
+                document.getElementById("regionDisplay").style.display = "none";
+                selectedRegionValue = "";
+            }
+            autoGenerateTemplate();
+        }
+
+        const REGION_LABELS = { india: 'APAC', mea: 'MEA', europe: 'Europe', usa: 'USA' };
+        function regionLabel(r) { return REGION_LABELS[r] || 'USA'; }
+
+        /* ---- Open Thunderbird compose via local helper (start_tb_helper.bat on your PC) ---- */
+        async function openInThunderbird() {
+            const output = document.getElementById("output");
+            const txt = output.innerText;
+            if (!txt || txt.includes("✨ Your generated template") || txt.includes("⚠️")) {
+                showToast('Fill all fields first', false);
+                return;
+            }
+            const to = (document.getElementById('toEmail').value || '').trim();
+            const salesVal = document.getElementById('sales').value || '';
+            const salesName = salesVal.split('|')[0].trim();
+            // Sales email = first.last@simpliaxis.com style: lowercase name, spaces removed -> name@simpliaxis.com
+            const salesMail = salesName ? salesName.toLowerCase().replace(/[^a-z0-9]+/g, '') + '@simpliaxis.com' : '';
+            const regionMail = document.getElementById('regionMailbox').value;
+            const cc = [salesMail, regionMail].filter(Boolean).join(',');
+            const course = selectedCourseFullName || document.getElementById('courseSearch').value || '';
+            try {
+                const r = await fetch('http://127.0.0.1:5055/compose', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        from: 'hello@simpliaxis.com', to, cc,
+                        subject: course, html: output.innerHTML
+                    })
+                });
+                const j = await r.json();
+                if (j.ok) {
+                    incrementTemplateCopyCount();
+                    showToast('Thunderbird compose window opened', true);
+                    return;
+                }
+                showToast('Helper error: ' + (j.error || 'unknown'), false);
+            } catch (e) {
+                showToast('Helper not running. Start start_tb_helper.bat on your PC, then try again.', false);
+            }
+        }
+
+        async function copyTemplate() {
+            let output = document.getElementById("output");
+            let txt = output.innerText;
+            if (!txt || txt.includes("✨ Your generated template") || txt.includes("⚠️")) {
+                showToast('Fill all fields first', false);
+                return;
+            }
+            try {
+                await navigator.clipboard.write([
+                    new ClipboardItem({
+                        "text/html": new Blob([output.innerHTML], { type: "text/html" }),
+                        "text/plain": new Blob([output.innerText], { type: "text/plain" })
+                    })
+                ]);
+                incrementTemplateCopyCount();
+                showToast('Template Copied! Ready to paste in Thunderbird (Ctrl+V)', true);
+            } catch (e) {
+                showToast('Copy failed', false);
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            let dd = document.getElementById("courseDropdown");
+            let input = document.getElementById("courseSearch");
+            let btn = document.getElementById("clearCourseBtn");
+            if (dd && input && !input.contains(e.target) && !dd.contains(e.target) && !btn.contains(e.target)) {
+                dd.style.display = "none";
+                currentSelectedIndex = -1;
+            }
+        });
+
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('salesManagerModal')) closeSalesManager();
+            if (e.target === document.getElementById('adminLogsModal')) closeAdminLogs();
+            if (e.target === document.getElementById('passwordChangeModal')) closePasswordChangeModal();
+            if (e.target === document.getElementById('coursesManagerModal')) closeCoursesManager();
+        };
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        (async function init() {
+            await loadCourses();
+            await loadComboData();
+            await loadSimpliaxisSyncStatus();
+            await loadSalesData();
+            loadVisitorLogs();
+            loadTemplateCopyCount();
+            populateComboCategories();
+            fetchAndLogIP();
+            startLiveSync();
+            setTimeout(() => {
+                if (document.getElementById('courseSearch').value.length) {
+                    document.getElementById('clearCourseBtn').style.display = 'flex';
+                }
+            }, 100);
+        })();
+    </script>
+    <script disable-devtool-auto src='https://cdn.jsdelivr.net/npm/disable-devtool'></script>
+</body>
+</html>
